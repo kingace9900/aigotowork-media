@@ -25,3 +25,4 @@ table{border-collapse:collapse;font-size:30px;width:100%;background:#fff}td,th{b
 .steps{display:flex;gap:26px}.steps .card{flex:1;font-size:34px}.steps .n{font-size:58px;font-weight:900;color:#d97706}
 .ok{color:#16a34a}.ng{color:#dc2626}
 body.side table{font-size:26px}body.side .prompt{font-size:34px}
+body.side .cap span{font-size:40px;display:inline-block;max-width:980px}
