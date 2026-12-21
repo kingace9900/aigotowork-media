@@ -22,12 +22,17 @@ def page(body, cap, n, total):
 def sentences(t):
     parts = [p.strip() for p in re.split(r"(?<=[。！？!?])", t) if p.strip()]
     out = []
-    for p in parts:  # 太長的句子再用逗號切，字幕一行不超過 26 字
+    PUN = "，、：；"
+    for p in parts:  # 太長的句子再用逗號、冒號、分號切；一行不超過 26 字（找不到標點最多放寬到 32）
         while len(p) > 26:
-            cut = max(p.rfind("，", 0, 26), p.rfind("、", 0, 26))
+            cut = max(p.rfind(c, 0, 26) for c in PUN)
+            if cut <= 6:
+                cut = max(p.rfind(c, 0, 32) for c in PUN)
             cut = cut + 1 if cut > 6 else 26
             while 6 < cut < len(p) and p[cut-1].isascii() and p[cut-1].isalnum() and p[cut].isascii() and p[cut].isalnum():
                 cut -= 1  # 不要把英文字切成兩半
+            while cut < len(p) and p[cut] in PUN + "。！？」）":
+                cut += 1  # 標點不放句首
             out.append(p[:cut]); p = p[cut:].strip()
         if p: out.append(p)
     return out

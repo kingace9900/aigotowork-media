@@ -26,3 +26,4 @@ table{border-collapse:collapse;font-size:30px;width:100%;background:#fff}td,th{b
 .ok{color:#16a34a}.ng{color:#dc2626}
 body.side table{font-size:26px}body.side .prompt{font-size:34px}
 body.side .cap span{font-size:40px;display:inline-block;max-width:980px}
+body.side .cap span{text-wrap:balance} h1,h2{text-wrap:balance}
